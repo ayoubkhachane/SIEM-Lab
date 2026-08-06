@@ -138,5 +138,6 @@ Sudo activity logged and a file creation under `/tmp/` flagged by File Integrity
 
 ---
 
-**Author:** Ayoub Khachane .
+**Author:** Ayoub Khachane
+
 **Previous Project:** [Network-Lab](https://github.com/ayoubkhachane/Network-Lab)
