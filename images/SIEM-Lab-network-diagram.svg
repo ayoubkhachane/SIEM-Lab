@@ -1,0 +1,74 @@
+<svg viewBox="0 0 1000 780" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1000" height="780" fill="#0d1117"/>
+
+  <text x="500" y="40" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="bold">SIEM-Lab — Wazuh Integrated with Network-Lab</text>
+  <text x="500" y="65" text-anchor="middle" fill="#8b949e" font-size="14">broly.local domain — pfSense-routed VLANs</text>
+
+  <!-- pfSense box -->
+  <rect x="410" y="90" width="180" height="60" rx="8" fill="#1f6feb" stroke="#58a6ff" stroke-width="2"/>
+  <text x="500" y="117" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">pfSense CE</text>
+  <text x="500" y="135" text-anchor="middle" fill="#dbe4f0" font-size="11">Router / Firewall</text>
+
+  <line x1="500" y1="150" x2="200" y2="210" stroke="#8b949e" stroke-width="2"/>
+  <line x1="500" y1="150" x2="500" y2="210" stroke="#8b949e" stroke-width="2"/>
+  <line x1="500" y1="150" x2="800" y2="210" stroke="#8b949e" stroke-width="2"/>
+  <text x="290" y="180" fill="#f0883e" font-size="12" font-weight="bold">LAN</text>
+  <text x="510" y="190" fill="#f0883e" font-size="12" font-weight="bold">OPT1</text>
+  <text x="700" y="180" fill="#f0883e" font-size="12" font-weight="bold">OPT2</text>
+
+  <!-- VLAN10 ADMIN -->
+  <rect x="70" y="210" width="260" height="120" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+  <text x="200" y="235" text-anchor="middle" fill="#3fb950" font-size="15" font-weight="bold">VLAN 10 — ADMIN</text>
+  <text x="200" y="252" text-anchor="middle" fill="#8b949e" font-size="11">192.168.10.0/24</text>
+  <rect x="100" y="265" width="200" height="55" rx="6" fill="#21262d" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="200" y="285" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">DC01</text>
+  <text x="200" y="300" text-anchor="middle" fill="#c9d1d9" font-size="10">Wazuh Agent (Windows)</text>
+  <text x="200" y="313" text-anchor="middle" fill="#79c0ff" font-size="10">192.168.10.10</text>
+
+  <!-- VLAN20 USERS -->
+  <rect x="370" y="210" width="260" height="120" rx="10" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+  <text x="500" y="235" text-anchor="middle" fill="#d29922" font-size="15" font-weight="bold">VLAN 20 — USERS</text>
+  <text x="500" y="252" text-anchor="middle" fill="#8b949e" font-size="11">192.168.20.0/24</text>
+  <rect x="400" y="265" width="200" height="55" rx="6" fill="#21262d" stroke="#d29922" stroke-width="1.5"/>
+  <text x="500" y="285" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Client01-Win10</text>
+  <text x="500" y="300" text-anchor="middle" fill="#c9d1d9" font-size="10">Wazuh Agent (Windows)</text>
+  <text x="500" y="313" text-anchor="middle" fill="#79c0ff" font-size="10">192.168.20.10</text>
+
+  <!-- VLAN30 SERVERS -->
+  <rect x="670" y="210" width="260" height="180" rx="10" fill="#161b22" stroke="#f85149" stroke-width="2"/>
+  <text x="800" y="235" text-anchor="middle" fill="#f85149" font-size="15" font-weight="bold">VLAN 30 — SERVERS/DMZ</text>
+  <text x="800" y="252" text-anchor="middle" fill="#8b949e" font-size="11">192.168.30.0/24</text>
+
+  <rect x="700" y="265" width="200" height="50" rx="6" fill="#21262d" stroke="#f85149" stroke-width="1.5"/>
+  <text x="800" y="284" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Ubuntu-DMZ</text>
+  <text x="800" y="298" text-anchor="middle" fill="#c9d1d9" font-size="10">Apache + Wazuh Agent</text>
+  <text x="800" y="311" text-anchor="middle" fill="#79c0ff" font-size="10">192.168.30.10</text>
+
+  <rect x="700" y="325" width="200" height="55" rx="6" fill="#21262d" stroke="#a371f7" stroke-width="1.5"/>
+  <text x="800" y="345" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">Wazuh-Manager</text>
+  <text x="800" y="359" text-anchor="middle" fill="#c9d1d9" font-size="10">Indexer + Manager + Dashboard</text>
+  <text x="800" y="372" text-anchor="middle" fill="#79c0ff" font-size="10">192.168.30.20</text>
+
+  <!-- Log flow arrows into Wazuh -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#a371f7"/>
+    </marker>
+  </defs>
+  <path d="M200,330 C200,470 700,470 790,382" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M500,330 C500,460 700,460 790,382" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <path d="M800,320 L800,325" fill="none" stroke="#a371f7" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="500" y="500" text-anchor="middle" fill="#a371f7" font-size="12">Agent log/event forwarding — TCP 1514/1515</text>
+
+  <!-- Legend -->
+  <rect x="70" y="540" width="860" height="200" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="500" y="565" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="bold">Wazuh Data Flow &amp; Access</text>
+
+  <text x="100" y="590" fill="#c9d1d9" font-size="12">• Agents on DC01, Client01-Win10, and Ubuntu-DMZ forward logs/events to Wazuh-Manager over TCP 1514/1515</text>
+  <text x="100" y="612" fill="#c9d1d9" font-size="12">• Wazuh Indexer (OpenSearch) stores and indexes all incoming data on Wazuh-Manager itself</text>
+  <text x="100" y="634" fill="#c9d1d9" font-size="12">• Wazuh Manager runs analysis engines, applies detection rules, and maps alerts to MITRE ATT&amp;CK</text>
+  <text x="100" y="656" fill="#c9d1d9" font-size="12">• Wazuh Dashboard is served over HTTPS 443 — reachable from ADMIN by default; a pfSense rule allows</text>
+  <text x="118" y="674" fill="#c9d1d9" font-size="12">  USERS subnet access to Servers on ports 443 and 1514/1515 for dashboard and agent traffic</text>
+  <text x="100" y="698" fill="#c9d1d9" font-size="12">• Wazuh-Manager sits on VLAN30 (Servers/DMZ), alongside Ubuntu-DMZ, consistent with Network-Lab's</text>
+  <text x="118" y="716" fill="#c9d1d9" font-size="12">  original segmentation design</text>
+</svg>
