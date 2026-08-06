@@ -34,7 +34,7 @@ The SIEM server sits on VLAN30 (Servers/DMZ) alongside the Ubuntu web server, re
 - **Wazuh Dashboard** provides the web UI for querying alerts and visualizing threats.
 - Agents communicate over **TCP 1514/1515**; the dashboard is served over **HTTPS 443**.
 
-![Network Diagram](images/network-diagram.svg)
+![Network Diagram](images/SIEM-Lab-network-diagram.svg)
 
 ---
 
